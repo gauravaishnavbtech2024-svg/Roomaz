@@ -122,7 +122,7 @@ function CheckoutContent() {
           contact: contactNo,
         },
         theme: {
-          color: "#4A5D3F",
+          color: "#123B30",
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -169,18 +169,18 @@ function CheckoutContent() {
   if (paidOrderId) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 sm:px-6">
-        <div className="border border-[var(--color-olive-700)] bg-white p-10 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--color-olive-700)]" />
-          <h1 className="mt-4 font-display text-2xl font-bold text-[var(--color-ink)]">
+        <div className="border border-[var(--color-forest)] bg-white p-10 text-center">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--color-forest)]" />
+          <h1 className="mt-4 font-display text-2xl font-bold text-[var(--color-forest)]">
             Order Confirmed
           </h1>
           <p className="mt-2 text-sm text-[var(--color-muted)]">
             Thank you for shopping with ROOMAZ. Payment ID:{" "}
-            <span className="font-mono text-[var(--color-ink)]">{paidOrderId}</span>
+            <span className="font-mono text-[var(--color-forest)]">{paidOrderId}</span>
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+            className="mt-6 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Continue Shopping
           </Link>
@@ -194,10 +194,10 @@ function CheckoutContent() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive-700)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
           Checkout
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">
+        <h1 className="mt-2 font-display text-3xl font-bold text-[var(--color-forest)]">
           Address & Details
         </h1>
 
@@ -207,7 +207,7 @@ function CheckoutContent() {
             className="space-y-5 border border-[var(--color-line)] bg-white p-6 sm:p-8 lg:col-span-7"
           >
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
+              <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">
                 Name
               </label>
               <input
@@ -216,13 +216,13 @@ function CheckoutContent() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name"
-                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-sm focus:border-[var(--color-olive-700)] focus:outline-none"
+                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
+                <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">
                   Contact No.
                 </label>
                 <input
@@ -231,12 +231,12 @@ function CheckoutContent() {
                   value={contactNo}
                   onChange={(e) => setContactNo(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-sm focus:border-[var(--color-olive-700)] focus:outline-none"
+                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
+                <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">
                   Email
                 </label>
                 <input
@@ -245,13 +245,13 @@ function CheckoutContent() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-sm focus:border-[var(--color-olive-700)] focus:outline-none"
+                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
+              <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">
                 Address
               </label>
               <textarea
@@ -260,7 +260,7 @@ function CheckoutContent() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="House/Flat no., Street, City, State, PIN Code"
-                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-canvas)] px-3.5 py-2.5 text-sm focus:border-[var(--color-olive-700)] focus:outline-none"
+                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
               />
             </div>
 
@@ -273,7 +273,7 @@ function CheckoutContent() {
             <button
               type="submit"
               disabled={paying || totalPaise <= 0}
-              className="flex w-full items-center justify-center gap-2 border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--color-olive-800)] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
             >
               <Lock className="h-4 w-4" />
               <span>
@@ -286,7 +286,7 @@ function CheckoutContent() {
 
           <aside className="lg:col-span-5">
             <div className="border border-[var(--color-line)] bg-white p-6">
-              <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">
+              <h2 className="font-display text-lg font-bold text-[var(--color-forest)]">
                 Order Summary
               </h2>
 
@@ -319,7 +319,7 @@ function CheckoutContent() {
                 <span className="text-sm font-medium text-[var(--color-muted)]">
                   Total
                 </span>
-                <span className="text-xl font-bold text-[var(--color-ink)] tabular-nums">
+                <span className="text-xl font-bold text-[var(--color-forest)] tabular-nums">
                   {formatINR(totalPaise)}
                 </span>
               </div>

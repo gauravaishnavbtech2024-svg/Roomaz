@@ -66,10 +66,10 @@ export default function WishlistPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive-700)]">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
         Saved Objects
       </p>
-      <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">
+      <h1 className="mt-2 font-display text-3xl font-bold text-[var(--color-forest)]">
         Your Wishlist
       </h1>
 
@@ -80,7 +80,7 @@ export default function WishlistPage() {
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+            className="mt-4 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Browse Products
           </Link>
@@ -92,7 +92,7 @@ export default function WishlistPage() {
               key={item.id}
               className="flex flex-col border border-[var(--color-line)] bg-white"
             >
-              <Link href={`/products/${item.product.slug}`} className="block bg-[var(--color-olive-50)]">
+              <Link href={`/products/${item.product.slug}`} className="block bg-[var(--color-ivory)]">
                 <img
                   src={item.product.image_url}
                   alt={item.product.title}
@@ -103,11 +103,11 @@ export default function WishlistPage() {
                 <div>
                   <Link
                     href={`/products/${item.product.slug}`}
-                    className="font-display text-base font-semibold text-[var(--color-ink)] hover:text-[var(--color-olive-700)]"
+                    className="font-display text-base font-bold text-[var(--color-forest)] hover:text-[var(--color-copper)]"
                   >
                     {item.product.title}
                   </Link>
-                  <p className="mt-1 text-base font-bold text-[var(--color-ink)] tabular-nums">
+                  <p className="mt-1 text-base font-bold text-[var(--color-forest)] tabular-nums">
                     {formatINR(item.product.price_paise)}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function WishlistPage() {
                   <button
                     type="button"
                     onClick={() => moveToCart(item.product_id)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[var(--color-olive-800)]"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[var(--color-forest)] bg-[var(--color-forest)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[var(--color-forest-dark)]"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
                     <span>Move to Cart</span>

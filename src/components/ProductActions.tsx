@@ -103,11 +103,11 @@ export function ProductActions({
           type="button"
           onClick={handleAddToCart}
           disabled={adding}
-          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-olive-700)] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-olive-700)] transition-colors hover:bg-[var(--color-olive-50)] disabled:opacity-60"
+          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-forest)] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-ivory)] disabled:opacity-60"
         >
           {addedFeedback ? (
             <>
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4 text-[var(--color-copper)]" />
               <span>Added to Cart</span>
             </>
           ) : (
@@ -121,7 +121,7 @@ export function ProductActions({
         <button
           type="button"
           onClick={handleBuyNow}
-          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--color-olive-800)]"
+          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
         >
           <Zap className="h-4 w-4" />
           <span>Buy Now</span>
@@ -132,12 +132,12 @@ export function ProductActions({
         type="button"
         onClick={handleToggleWishlist}
         disabled={wishBusy}
-        className="inline-flex w-full items-center justify-center gap-2 border border-[var(--color-line)] bg-[var(--color-canvas)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-ink)] transition-colors hover:border-[var(--color-olive-700)]"
+        className="inline-flex w-full items-center justify-center gap-2 border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:border-[var(--color-copper)]"
       >
         <Heart
           className={`h-4 w-4 ${
             isWishlisted
-              ? "fill-[var(--color-olive-700)] text-[var(--color-olive-700)]"
+              ? "fill-[var(--color-copper)] text-[var(--color-copper)]"
               : "text-[var(--color-muted)]"
           }`}
         />

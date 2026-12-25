@@ -72,10 +72,10 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive-700)]">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
         Shopping Bag
       </p>
-      <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">
+      <h1 className="mt-2 font-display text-3xl font-bold text-[var(--color-forest)]">
         Your Cart
       </h1>
 
@@ -86,7 +86,7 @@ export default function CartPage() {
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+            className="mt-4 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Explore Products
           </Link>
@@ -101,7 +101,7 @@ export default function CartPage() {
               >
                 <Link
                   href={`/products/${item.product.slug}`}
-                  className="h-24 w-24 shrink-0 bg-[var(--color-olive-50)]"
+                  className="h-24 w-24 shrink-0 bg-[var(--color-ivory)]"
                 >
                   <img
                     src={item.product.image_url}
@@ -113,11 +113,11 @@ export default function CartPage() {
                 <div className="flex-1">
                   <Link
                     href={`/products/${item.product.slug}`}
-                    className="font-display text-base font-semibold text-[var(--color-ink)] hover:text-[var(--color-olive-700)]"
+                    className="font-display text-base font-bold text-[var(--color-forest)] hover:text-[var(--color-copper)]"
                   >
                     {item.product.title}
                   </Link>
-                  <p className="mt-1 text-sm font-bold text-[var(--color-ink)] tabular-nums">
+                  <p className="mt-1 text-sm font-bold text-[var(--color-forest)] tabular-nums">
                     {formatINR(item.product.price_paise)}
                   </p>
                 </div>
@@ -127,7 +127,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQty(item.product_id, item.quantity - 1)}
-                      className="p-2 text-[var(--color-ink)] hover:bg-[var(--color-olive-50)]"
+                      className="p-2 text-[var(--color-forest)] hover:bg-[var(--color-ivory)]"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="h-3.5 w-3.5" />
@@ -138,7 +138,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => updateQty(item.product_id, item.quantity + 1)}
-                      className="p-2 text-[var(--color-ink)] hover:bg-[var(--color-olive-50)]"
+                      className="p-2 text-[var(--color-forest)] hover:bg-[var(--color-ivory)]"
                       aria-label="Increase quantity"
                     >
                       <Plus className="h-3.5 w-3.5" />
@@ -160,18 +160,18 @@ export default function CartPage() {
 
           <div className="lg:col-span-4">
             <div className="border border-[var(--color-line)] bg-white p-6">
-              <h2 className="font-display text-lg font-bold text-[var(--color-ink)]">
+              <h2 className="font-display text-lg font-bold text-[var(--color-forest)]">
                 Summary
               </h2>
               <div className="mt-4 flex items-center justify-between border-t border-[var(--color-line)] pt-4 text-sm">
                 <span className="text-[var(--color-muted)]">Subtotal</span>
-                <span className="text-lg font-bold text-[var(--color-ink)] tabular-nums">
+                <span className="text-lg font-bold text-[var(--color-forest)] tabular-nums">
                   {formatINR(subtotal)}
                 </span>
               </div>
               <Link
                 href="/checkout"
-                className="mt-6 flex w-full items-center justify-center gap-2 border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--color-olive-800)]"
+                className="mt-6 flex w-full items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="h-4 w-4" />

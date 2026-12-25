@@ -23,14 +23,14 @@ export default async function ProductDetailPage({
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[var(--color-muted)]">
-        <Link href="/" className="hover:text-[var(--color-olive-700)]">
+      <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+        <Link href="/" className="hover:text-[var(--color-copper)]">
           Home
         </Link>
         <span>/</span>
         <Link
           href={`/products?category=${product.category}`}
-          className="hover:text-[var(--color-olive-700)]"
+          className="text-[var(--color-copper)] hover:text-[var(--color-forest)]"
         >
           {CATEGORY_LABELS[product.category]}
         </Link>
@@ -38,11 +38,11 @@ export default async function ProductDetailPage({
 
       {/* Product Title -> Image -> Bold Price -> Description -> Add to Cart / Buy Now */}
       <article className="border border-[var(--color-line)] bg-white p-6 sm:p-10">
-        <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-4xl">
+        <h1 className="font-display text-2xl font-bold text-[var(--color-forest)] sm:text-4xl">
           {product.title}
         </h1>
 
-        <div className="mt-6 overflow-hidden border border-[var(--color-line)] bg-[var(--color-olive-50)]">
+        <div className="mt-6 overflow-hidden border border-[var(--color-line)] bg-[var(--color-ivory)]">
           <img
             src={product.image_url}
             alt={product.title}
@@ -51,7 +51,7 @@ export default async function ProductDetailPage({
         </div>
 
         <div className="mt-8 border-t border-[var(--color-line)] pt-6">
-          <p className="text-3xl font-bold text-[var(--color-ink)] tabular-nums">
+          <p className="text-3xl font-bold text-[var(--color-forest)] tabular-nums">
             {formatINR(product.price_paise)}
           </p>
 
@@ -63,20 +63,20 @@ export default async function ProductDetailPage({
             <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[var(--color-line)] py-4 text-xs sm:grid-cols-2">
               {product.material && (
                 <div>
-                  <dt className="uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                  <dt className="uppercase tracking-[0.14em] text-[var(--color-copper)] font-semibold">
                     Material
                   </dt>
-                  <dd className="mt-1 font-medium text-[var(--color-ink)]">
+                  <dd className="mt-1 font-medium text-[var(--color-forest)]">
                     {product.material}
                   </dd>
                 </div>
               )}
               {product.dimensions && (
                 <div>
-                  <dt className="uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                  <dt className="uppercase tracking-[0.14em] text-[var(--color-copper)] font-semibold">
                     Dimensions
                   </dt>
-                  <dd className="mt-1 font-medium text-[var(--color-ink)]">
+                  <dd className="mt-1 font-medium text-[var(--color-forest)]">
                     {product.dimensions}
                   </dd>
                 </div>
@@ -93,12 +93,12 @@ export default async function ProductDetailPage({
       {/* Suggested Products + Show All button */}
       <section className="mt-16">
         <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-4">
-          <h2 className="font-display text-xl font-bold tracking-tight text-[var(--color-ink)]">
+          <h2 className="font-display text-2xl font-bold text-[var(--color-forest)]">
             More Products
           </h2>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 border border-[var(--color-olive-700)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-olive-700)] transition-colors hover:bg-[var(--color-olive-700)] hover:text-white"
+            className="inline-flex items-center gap-1.5 border border-[var(--color-forest)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-forest)] hover:text-white"
           >
             <span>Show All</span>
             <ArrowRight className="h-3.5 w-3.5" />

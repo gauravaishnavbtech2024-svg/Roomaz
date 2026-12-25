@@ -28,10 +28,10 @@ export default async function ProductsPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive-700)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
           Full Catalog
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--color-ink)]">
+        <h1 className="mt-2 font-display text-3xl font-bold text-[var(--color-forest)] sm:text-4xl">
           {query ? `Results for “${query}”` : "All ROOMAZ Objects"}
         </h1>
         <p className="mt-1 text-sm text-[var(--color-muted)]">

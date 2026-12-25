@@ -39,10 +39,10 @@ function LoginCard() {
   return (
     <div className="mx-auto max-w-md px-4 py-20 sm:px-6">
       <div className="border border-[var(--color-line)] bg-white p-8 sm:p-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-olive-700)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
           ROOMAZ Account
         </p>
-        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+        <h1 className="mt-2 font-display text-2xl font-bold text-[var(--color-forest)]">
           Sign in to continue
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
@@ -54,7 +54,7 @@ function LoginCard() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="mt-8 flex w-full items-center justify-center gap-3 border border-[var(--color-olive-700)] bg-[var(--color-olive-700)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[var(--color-olive-800)] disabled:opacity-60"
+          className="mt-8 flex w-full items-center justify-center gap-3 border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
             <path
