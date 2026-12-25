@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F4F5F0"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#D8DDD2" stroke-width="1.5"/>
+  <text x="52" y="72" font-family="monospace" font-size="14" letter-spacing="3" fill="#4A5D3F">ROOMAZ // W-03</text>
+  <rect x="245" y="220" width="110" height="165" rx="10" fill="#4A5D3F" fill-opacity="0.16" stroke="#4A5D3F" stroke-width="4"/><rect x="278" y="188" width="44" height="32" fill="#1A1D18"/><path d="M294 188 L294 166 L345 166" fill="none" stroke="#1A1D18" stroke-width="5" stroke-linecap="round"/><line x1="270" y1="245" x2="270" y2="365" stroke="#4A5D3F" stroke-width="2"/><line x1="300" y1="245" x2="300" y2="365" stroke="#4A5D3F" stroke-width="2"/><line x1="330" y1="245" x2="330" y2="365" stroke="#4A5D3F" stroke-width="2"/>
+  <text x="300" y="516" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="4" fill="#1A1D18">SOAP DISPENSER</text>
+</svg>

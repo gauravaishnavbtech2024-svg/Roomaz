@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F4F5F0"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#D8DDD2" stroke-width="1.5"/>
+  <text x="52" y="72" font-family="monospace" font-size="14" letter-spacing="3" fill="#4A5D3F">ROOMAZ // K-01</text>
+  <path d="M240 180 L360 180 L325 270 L275 270 Z" fill="#4A5D3F"/><rect x="265" y="275" width="70" height="110" rx="8" fill="#FAF9F6" stroke="#4A5D3F" stroke-width="4"/><line x1="210" y1="388" x2="390" y2="388" stroke="#1A1D18" stroke-width="3"/>
+  <text x="300" y="516" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="4" fill="#1A1D18">POUR-OVER SET</text>
+</svg>
