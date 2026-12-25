@@ -21,6 +21,7 @@ create table if not exists public.products (
 
 alter table public.products enable row level security;
 
+drop policy if exists "Products are viewable by everyone" on public.products;
 create policy "Products are viewable by everyone"
   on public.products for select
   using (true);
@@ -37,14 +38,17 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Users can view own profile" on public.profiles;
 create policy "Users can view own profile"
   on public.profiles for select
   using (auth.uid() = id);
 
+drop policy if exists "Users can insert own profile" on public.profiles;
 create policy "Users can insert own profile"
   on public.profiles for insert
   with check (auth.uid() = id);
 
+drop policy if exists "Users can update own profile" on public.profiles;
 create policy "Users can update own profile"
   on public.profiles for update
   using (auth.uid() = id);
@@ -61,6 +65,7 @@ create table if not exists public.cart_items (
 
 alter table public.cart_items enable row level security;
 
+drop policy if exists "Users can manage own cart" on public.cart_items;
 create policy "Users can manage own cart"
   on public.cart_items for all
   using (auth.uid() = user_id)
@@ -77,6 +82,7 @@ create table if not exists public.wishlist_items (
 
 alter table public.wishlist_items enable row level security;
 
+drop policy if exists "Users can manage own wishlist" on public.wishlist_items;
 create policy "Users can manage own wishlist"
   on public.wishlist_items for all
   using (auth.uid() = user_id)
@@ -99,10 +105,12 @@ create table if not exists public.orders (
 
 alter table public.orders enable row level security;
 
+drop policy if exists "Users can view own orders" on public.orders;
 create policy "Users can view own orders"
   on public.orders for select
   using (auth.uid() = user_id);
 
+drop policy if exists "Users can create own orders" on public.orders;
 create policy "Users can create own orders"
   on public.orders for insert
   with check (auth.uid() = user_id);
@@ -117,6 +125,7 @@ create table if not exists public.order_items (
 
 alter table public.order_items enable row level security;
 
+drop policy if exists "Users can view own order items" on public.order_items;
 create policy "Users can view own order items"
   on public.order_items for select
   using (
@@ -150,16 +159,42 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
--- Seed Starter Placeholder Products (Kitchen, Bedroom, Washroom)
+-- Seed 15 Household Needs Products (Kitchen, Bedroom, Washroom)
+delete from public.products where slug in (
+  'kyoto-stoneware-pour-over',
+  'monolith-teak-serving-board',
+  'atelier-spice-canister-trio',
+  'linen-architect-duvet-set',
+  'olive-ribbed-bedside-carafe',
+  'nordic-ash-valet-tray',
+  'travertine-bath-amenity-set',
+  'waffle-weave-organic-towel-pair',
+  'fluted-amber-soap-dispenser'
+);
+
 insert into public.products (slug, title, category, price_paise, description, dimensions, material, image_url, featured)
 values
-  ('kyoto-stoneware-pour-over', 'Kyoto Stoneware Pour-Over Set', 'kitchen', 249900, 'Matte olive-glazed ceramic dripper and carafe crafted for clean morning extraction and architectural counter presence.', '14 x 14 x 21 cm', 'Kiln-fired Stoneware', '/images/products/kitchen-pourover.svg', true),
-  ('monolith-teak-serving-board', 'Monolith Teak Serving Board', 'kitchen', 189900, 'Solid seasoned teak board with chamfered underside grip and subtle juice channel for daily prep or table service.', '42 x 24 x 2.5 cm', 'Seasoned Burma Teak', '/images/products/kitchen-board.svg', true),
-  ('atelier-spice-canister-trio', 'Atelier Ceramic Canister Trio', 'kitchen', 329900, 'Set of three airtight matte stoneware canisters with brushed brass scoops for coffee, tea, and whole spices.', '10 x 10 x 13 cm each', 'Stoneware & Beechwood', '/images/products/kitchen-canisters.svg', false),
-  ('linen-architect-duvet-set', 'Linen Architect Duvet Set', 'bedroom', 649900, 'Breathable stonewashed European flax linen duvet cover and two shams in warm chalk white with olive piping.', 'Queen · 228 x 228 cm', '100% French Flax Linen', '/images/products/bedroom-linen.svg', true),
-  ('olive-ribbed-bedside-carafe', 'Olive Ribbed Bedside Carafe', 'bedroom', 149900, 'Hand-blown borosilicate glass carafe with a nesting tumbler lid that keeps nightstand water dust-free.', '9 x 9 x 22 cm', 'Borosilicate Glass', '/images/products/bedroom-carafe.svg', true),
-  ('nordic-ash-valet-tray', 'Nordic Ash Bedside Valet Tray', 'bedroom', 169900, 'Milled solid ash catchall with divided compartments for watches, rings, keys, and daily carry.', '26 x 16 x 2.8 cm', 'Solid Ash Wood', '/images/products/bedroom-valet.svg', false),
-  ('travertine-bath-amenity-set', 'Travertine Bath Amenity Set', 'washroom', 279900, 'Four-piece washroom counter set featuring soap dispenser, tumbler, toothbrush vessel, and slotted soap dish.', 'Tray 28 x 11 cm', 'Honed Resin-Stone', '/images/products/washroom-set.svg', true),
-  ('waffle-weave-organic-towel-pair', 'Waffle-Weave Organic Towel Pair', 'washroom', 219900, 'Quick-drying honeycomb weave bath sheets in deep olive and undyed ivory with reinforced hanging loops.', '75 x 150 cm (Set of 2)', '450 GSM Organic Cotton', '/images/products/washroom-towels.svg', true),
-  ('fluted-amber-soap-dispenser', 'Fluted Glass Soap Dispenser', 'washroom', 119900, 'Refillable heavy-base fluted glass pump bottle with matte black stainless collar for hand wash or lotion.', '8 x 8 x 19 cm', 'Fluted Glass & 304 Steel', '/images/products/washroom-dispenser.svg', false)
-on conflict (slug) do nothing;
+  ('transparent-self-adhesive-flower-wall-hook', 'Transparent Self-Adhesive Flower Wall Hook (1 Pc)', 'kitchen', 7900, 'Keep keys, kitchen utensils, and daily accessories neatly organized without drilling holes. Features a clear square adhesive pad with a flower-shaped center that blends seamlessly onto smooth tiles, glass, or walls.', '6 x 6 cm', 'Clear PVC & Stainless Hook', '/images/products/p01-flower-hook.svg', true),
+  ('heavy-duty-waterproof-self-adhesive-wall-hook', 'Heavy-Duty Waterproof Self-Adhesive Wall Hook (1 Pc)', 'kitchen', 9900, 'Strong, punch-free wall hook built for reliable everyday hanging in kitchens, bathrooms, and bedrooms. Moisture-resistant adhesive mounts cleanly on smooth surfaces with no tools or wall damage required.', '7 x 7 cm', 'Waterproof Acrylic & Steel', '/images/products/p02-heavy-hook.svg', true),
+  ('storenzo-washing-machine-deep-cleaner-tablet', 'Storenzo Washing Machine Deep Cleaner Tablet', 'washroom', 14900, 'Restore your washing machine''s freshness with this active-oxygen descaler tablet. Dissolves hidden grime, soap scum, and mineral buildup in drums and pipes while leaving a clean lavender scent. Safe for front-load and top-load washers.', 'Single Tablet', 'Active-Oxygen Descaler', '/images/products/p03-washer-tablet.svg', true),
+  ('glimmerhome-transparent-strong-hold-wall-hook', 'GlimmerHome Transparent Strong-Hold Wall Hook', 'bedroom', 8900, 'Invisible, damage-free hanging solution for light to medium household items. Made from durable plastic with a high-strength adhesive backing for smooth tiles, glass, metal, and painted walls—ideal for rentals.', '6 x 6 cm', 'Durable ABS & Clear Adhesive', '/images/products/p04-strong-hook.svg', false),
+  ('glimmerhome-crystal-diamond-cabinet-knob', 'GlimmerHome Crystal Diamond Self-Adhesive Cabinet Knob', 'bedroom', 12900, 'Upgrade cabinets, drawers, and wardrobes in seconds with this sparkling diamond-cut crystal knob. Tool-free peel-and-stick installation delivers an instant touch of elegance without screws or drilling.', '4 x 4 x 3.5 cm', 'Faceted Crystal & Adhesive Base', '/images/products/p05-crystal-knob.svg', true),
+  ('writable-self-adhesive-rectangular-label-stickers', 'Writable Self-Adhesive Rectangular Label Stickers', 'kitchen', 11900, 'Organize pantry jars, storage bins, and office files effortlessly. Strong adhesive paper sticks securely to smooth surfaces, offering ample rectangular space for clear handwriting or printed labels.', '7.5 x 3.5 cm per label', 'Matte Writable Adhesive Paper', '/images/products/p06-label-stickers.svg', false),
+  ('instant-screw-fit-zipper-repair-kit', 'Instant Screw-Fit Zipper Repair Kit with Pull Cord', 'bedroom', 13900, 'Fix broken zippers on jackets, backpacks, and luggage in minutes. Includes a molded slider, threaded screw, nut, and sturdy pull cord for a secure, tool-free repair that saves your favorite gear.', 'Universal Fit', 'Zinc Alloy & Nylon Cord', '/images/products/p07-zipper-kit.svg', false),
+  ('velvabloom-waterproof-disposable-shower-cap', 'VelvaBloom Waterproof Disposable Shower Cap (1 Pc)', 'washroom', 4900, 'Keep hair dry and protected during showers, spa treatments, or travel. Individually wrapped for hygiene, this clear waterproof cap features a soft, stretchy elastic band for a comfortable fit on all hair lengths.', 'Free Size', 'Waterproof PE & Elastic', '/images/products/p08-shower-cap.svg', false),
+  ('phobia-child-proof-electric-socket-safety-covers', 'PHOBIA Child-Proof Electric Socket Safety Covers', 'bedroom', 15900, 'Protect curious little hands from electrical hazards with these snug-fitting plug protectors. Crafted from durable, non-toxic ABS plastic for Indian sockets, they are easy for adults to transfer and remove.', 'Standard Indian Socket Fit', 'Non-Toxic ABS Plastic', '/images/products/p09-socket-covers.svg', true),
+  ('wonder-fresh-fast-acting-drain-cleaner-powder', 'Wonder Fresh Fast-Acting Drain Cleaner Powder (50g)', 'washroom', 12900, 'Clear stubborn sink and bathroom clogs fast. This 50g powder formula rapidly dissolves grease, hair, food scraps, and soap residue while eliminating foul odors. Safe for standard home plumbing and septic tanks.', '50 g Pack', 'Fast-Acting Drain Formula', '/images/products/p10-drain-cleaner.svg', false),
+  ('freshaura-twin-door-draft-stopper-36-inch', 'FreshAura Twin Door Draft Stopper – 36 Inch', 'bedroom', 24900, 'Block drafts, dust, noise, and pests with this double-sided 36-inch under-door seal. Easily trimmable to fit your door, its washable fabric glides smoothly over tiles, wood, and carpet to help lower energy bills.', '36 Inch (Trimmable)', 'Washable Fabric & Foam Core', '/images/products/p11-draft-stopper.svg', true),
+  ('soft-fabric-peel-and-stick-toilet-seat-cover-pads', 'Soft Fabric Peel-and-Stick Toilet Seat Cover Pads (1 Pair)', 'washroom', 17900, 'Add instant warmth and cushioned comfort to your bathroom with this light blue toilet seat pad pair. Features a soft textured fabric top, curved two-piece fit, and easy peel-off adhesive backing.', 'Universal Curved Pair', 'Soft Textured Fabric', '/images/products/p12-seat-pads.svg', false),
+  ('no-drill-adhesive-towel-rod-holder-wall-mount', 'No-Drill Adhesive Towel Rod Holder & Wall Mount', 'washroom', 29900, 'Hang towels and bath accessories neatly without drilling into tiles. Features a strong, damage-free adhesive mount with a sleek towel rod and utility hooks—perfect for compact bathrooms, kitchens, and rental homes.', '40 x 7 cm', 'Powder-Coated Aluminum & Adhesive', '/images/products/p13-towel-rod.svg', true),
+  ('automatic-blue-toilet-bowl-cleaner-tablets-10-pack', 'Automatic Blue Toilet Bowl Cleaner Tablets (10 Pack)', 'washroom', 19900, 'Keep your toilet sparkling clean and fresh with every flush. Simply drop one tablet into the tank to fight stains, limescale, and hard water rings while deodorizing with a clean blue tint—lasts for months.', '10 Tablets Pack', 'Concentrated Descaling Tablets', '/images/products/p14-toilet-tablets.svg', false),
+  ('biodegradable-leak-proof-garbage-bags-45x45', 'Biodegradable Leak-Proof Garbage Bags (45x45 cm)', 'kitchen', 16900, 'Dispose of daily household waste cleanly and responsibly. Sized at 45x45 cm for kitchen, bathroom, and office bins, these tear-resistant, leak-proof bags offer reliable strength with an eco-friendly design.', '45 x 45 cm', 'Biodegradable Polymer Film', '/images/products/p15-garbage-bags.svg', true)
+on conflict (slug) do update set
+  title = excluded.title,
+  category = excluded.category,
+  price_paise = excluded.price_paise,
+  description = excluded.description,
+  dimensions = excluded.dimensions,
+  material = excluded.material,
+  image_url = excluded.image_url,
+  featured = excluded.featured;
