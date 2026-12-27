@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORY_LABELS, formatINR } from "@/lib/catalog";
@@ -10,10 +11,12 @@ export function ProductCard({ product }: { product: Product }) {
       className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-line)] bg-white transition-colors hover:border-[var(--color-forest)]"
     >
       <div className="relative aspect-square overflow-hidden bg-[var(--color-ivory)]">
-        <img
+        <Image
           src={product.image_url}
           alt={product.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute left-2 top-2 rounded-md border border-[var(--color-line)] bg-[var(--color-ivory)]/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.14em]">
           {CATEGORY_LABELS[product.category]}

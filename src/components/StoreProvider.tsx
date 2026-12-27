@@ -56,24 +56,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     const supabase = createClient();
 
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) {
-        setUser({
-          id: data.user.id,
-          email: data.user.email ?? "",
-          fullName:
-            data.user.user_metadata?.full_name ??
-            data.user.user_metadata?.name ??
-            "",
-        });
-        refreshCounts();
-      } else {
-        setUser(null);
-        setCartCount(0);
-      }
-      setLoadingAuth(false);
-    });
-
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {

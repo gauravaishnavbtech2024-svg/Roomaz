@@ -1,8 +1,41 @@
 import fs from "fs";
 import path from "path";
+import { unstable_cache } from "next/cache";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { PLACEHOLDER_PRODUCTS } from "@/lib/catalog";
-import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import { isSupabaseServerConfigured } from "@/lib/supabase/server";
 import type { Product, ProductCategory } from "@/types/database";
+
+const getCachedCatalog = unstable_cache(
+  async (): Promise<Product[]> => {
+    if (!isSupabaseServerConfigured()) {
+      return PLACEHOLDER_PRODUCTS;
+    }
+
+    try {
+      const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+      const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+      const supabase = createSupabaseClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .order("featured", { ascending: false })
+        .order("created_at", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as Product[];
+      }
+    } catch {
+      // Fallback to starter catalog if Supabase is unreachable
+    }
+
+    return PLACEHOLDER_PRODUCTS;
+  },
+  ["roomaz-products-catalog"],
+  { revalidate: 60 }
+);
 
 function resolveProductGallery(product: Product): Product {
   if (product.images && product.images.length > 0) {
@@ -42,26 +75,7 @@ export async function getProducts(options?: {
   category?: ProductCategory | "all";
   query?: string;
 }): Promise<Product[]> {
-  let products: Product[] = PLACEHOLDER_PRODUCTS;
-
-  if (isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .order("featured", { ascending: false })
-        .order("created_at", { ascending: true });
-
-      if (!error && data && data.length > 0) {
-        products = data as Product[];
-      }
-    } catch {
-      // Fallback to starter catalog if Supabase is unreachable
-    }
-  }
-
-  let filtered = products;
+  let filtered = await getCachedCatalog();
 
   if (options?.category && options.category !== "all") {
     filtered = filtered.filter((p) => p.category === options.category);
@@ -81,24 +95,8 @@ export async function getProducts(options?: {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  if (isSupabaseServerConfigured()) {
-    try {
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .eq("slug", slug)
-        .single();
-
-      if (!error && data) {
-        return resolveProductGallery(data as Product);
-      }
-    } catch {
-      // Fallback below
-    }
-  }
-
-  const found = PLACEHOLDER_PRODUCTS.find((p) => p.slug === slug) ?? null;
+  const catalog = await getCachedCatalog();
+  const found = catalog.find((p) => p.slug === slug) ?? null;
   return found ? resolveProductGallery(found) : null;
 }
 
@@ -106,6 +104,6 @@ export async function getSuggestedProducts(
   excludeSlug: string,
   limit = 4
 ): Promise<Product[]> {
-  const all = await getProducts();
+  const all = await getCachedCatalog();
   return all.filter((p) => p.slug !== excludeSlug).slice(0, limit);
 }

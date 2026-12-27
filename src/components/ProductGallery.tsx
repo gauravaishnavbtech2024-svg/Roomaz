@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function ProductGallery({
@@ -52,11 +53,14 @@ export function ProductGallery({
           style={{ transform: `translateX(-${activeIndex * 100}%)` }}
         >
           {safeImages.map((src, idx) => (
-            <div key={src} className="w-full shrink-0">
-              <img
+            <div key={src} className="relative w-full shrink-0 aspect-[4/3] bg-white">
+              <Image
                 src={src}
                 alt={`${title} — image ${idx + 1}`}
-                className="mx-auto aspect-[4/3] w-full max-w-xl object-contain bg-white"
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 768px) 100vw, 640px"
+                className="object-contain"
               />
             </div>
           ))}
@@ -106,9 +110,11 @@ export function ProductGallery({
                     : "border-[var(--color-line)] opacity-75 hover:opacity-100"
                 }`}
               >
-                <img
+                <Image
                   src={src}
                   alt={`${title} thumbnail ${idx + 1}`}
+                  width={64}
+                  height={64}
                   className="h-full w-full object-cover"
                 />
               </button>
