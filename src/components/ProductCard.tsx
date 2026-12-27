@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex flex-col border border-[var(--color-line)] bg-white transition-colors hover:border-[var(--color-forest)]"
+      className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-line)] bg-white transition-colors hover:border-[var(--color-forest)]"
     >
       <div className="relative aspect-square overflow-hidden bg-[var(--color-ivory)]">
         <img
@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <span className="absolute left-3 top-3 border border-[var(--color-line)] bg-[var(--color-ivory)]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-forest)]">
+        <span className="absolute left-3 top-3 rounded-md border border-[var(--color-line)] bg-[var(--color-ivory)]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--color-forest)]">
           {CATEGORY_LABELS[product.category]}
         </span>
       </div>

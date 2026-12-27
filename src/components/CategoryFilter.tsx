@@ -48,7 +48,7 @@ export function CategoryFilter({
               key={cat.value}
               type="button"
               onClick={() => selectCategory(cat.value)}
-              className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+              className={`rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                 isActive
                   ? "border-[var(--color-forest)] bg-[var(--color-forest)] text-white"
                   : "border-[var(--color-line)] bg-white text-[var(--color-forest)] hover:border-[var(--color-forest)]"

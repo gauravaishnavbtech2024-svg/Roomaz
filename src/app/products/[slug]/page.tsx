@@ -38,7 +38,7 @@ export default async function ProductDetailPage({
       </div>
 
       {/* Product Title -> Image -> Bold Price -> Description -> Add to Cart / Buy Now */}
-      <article className="border border-[var(--color-line)] bg-white p-6 sm:p-10">
+      <article className="rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-10">
         <h1 className="font-display text-2xl font-bold text-[var(--color-forest)] sm:text-4xl">
           {product.title}
         </h1>
@@ -96,7 +96,7 @@ export default async function ProductDetailPage({
           </h2>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 border border-[var(--color-forest)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-forest)] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-forest)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-forest)] hover:text-white"
           >
             <span>Show All</span>
             <ArrowRight className="h-3.5 w-3.5" />

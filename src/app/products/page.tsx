@@ -50,7 +50,7 @@ export default async function ProductsPage({
       </div>
 
       {products.length === 0 && (
-        <div className="mt-10 border border-[var(--color-line)] bg-white p-12 text-center">
+        <div className="mt-10 rounded-xl border border-[var(--color-line)] bg-white p-12 text-center">
           <p className="text-sm text-[var(--color-muted)]">
             No products match your current filter or search.
           </p>

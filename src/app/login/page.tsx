@@ -38,7 +38,7 @@ function LoginCard() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-20 sm:px-6">
-      <div className="border border-[var(--color-line)] bg-white p-8 sm:p-10">
+      <div className="rounded-xl border border-[var(--color-line)] bg-white p-8 sm:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-copper)]">
           ROOMAZ Account
         </p>
@@ -54,7 +54,7 @@ function LoginCard() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="mt-8 flex w-full items-center justify-center gap-3 border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
+          className="mt-8 flex w-full items-center justify-center gap-3 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
         >
           <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -66,7 +66,7 @@ function LoginCard() {
         </button>
 
         {errorMsg && (
-          <p className="mt-4 border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+          <p className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
             {errorMsg}
           </p>
         )}

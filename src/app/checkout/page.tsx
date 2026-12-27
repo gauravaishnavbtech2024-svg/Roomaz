@@ -169,7 +169,7 @@ function CheckoutContent() {
   if (paidOrderId) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 sm:px-6">
-        <div className="border border-[var(--color-forest)] bg-white p-10 text-center">
+        <div className="rounded-xl border border-[var(--color-forest)] bg-white p-10 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--color-forest)]" />
           <h1 className="mt-4 font-display text-2xl font-bold text-[var(--color-forest)]">
             Order Confirmed
@@ -180,7 +180,7 @@ function CheckoutContent() {
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+            className="mt-6 inline-block rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Continue Shopping
           </Link>
@@ -204,7 +204,7 @@ function CheckoutContent() {
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleCheckout}
-            className="space-y-5 border border-[var(--color-line)] bg-white p-6 sm:p-8 lg:col-span-7"
+            className="space-y-5 rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-8 lg:col-span-7"
           >
             <div>
               <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">
@@ -216,7 +216,7 @@ function CheckoutContent() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name"
-                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
               />
             </div>
 
@@ -231,7 +231,7 @@ function CheckoutContent() {
                   value={contactNo}
                   onChange={(e) => setContactNo(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
                 />
               </div>
 
@@ -245,7 +245,7 @@ function CheckoutContent() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
                 />
               </div>
             </div>
@@ -260,12 +260,12 @@ function CheckoutContent() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="House/Flat no., Street, City, State, PIN Code"
-                className="mt-2 w-full border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-3.5 py-2.5 text-sm focus:border-[var(--color-forest)] focus:outline-none"
               />
             </div>
 
             {errorMsg && (
-              <p className="border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+              <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
                 {errorMsg}
               </p>
             )}
@@ -273,7 +273,7 @@ function CheckoutContent() {
             <button
               type="submit"
               disabled={paying || totalPaise <= 0}
-              className="flex w-full items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)] disabled:opacity-60"
             >
               <Lock className="h-4 w-4" />
               <span>
@@ -285,7 +285,7 @@ function CheckoutContent() {
           </form>
 
           <aside className="lg:col-span-5">
-            <div className="border border-[var(--color-line)] bg-white p-6">
+            <div className="rounded-xl border border-[var(--color-line)] bg-white p-6">
               <h2 className="font-display text-lg font-bold text-[var(--color-forest)]">
                 Order Summary
               </h2>

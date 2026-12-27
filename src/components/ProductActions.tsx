@@ -103,7 +103,7 @@ export function ProductActions({
           type="button"
           onClick={handleAddToCart}
           disabled={adding}
-          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-forest)] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-ivory)] disabled:opacity-60"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--color-forest)] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-ivory)] disabled:opacity-60"
         >
           {addedFeedback ? (
             <>
@@ -121,7 +121,7 @@ export function ProductActions({
         <button
           type="button"
           onClick={handleBuyNow}
-          className="inline-flex flex-1 items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
         >
           <Zap className="h-4 w-4" />
           <span>Buy Now</span>
@@ -132,7 +132,7 @@ export function ProductActions({
         type="button"
         onClick={handleToggleWishlist}
         disabled={wishBusy}
-        className="inline-flex w-full items-center justify-center gap-2 border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:border-[var(--color-copper)]"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-line)] bg-[var(--color-ivory-soft)] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:border-[var(--color-copper)]"
       >
         <Heart
           className={`h-4 w-4 ${

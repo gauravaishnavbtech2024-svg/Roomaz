@@ -26,7 +26,7 @@ export default async function HomePage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Architectural Hero */}
-      <section className="flex flex-col justify-between gap-6 border border-[var(--color-line)] bg-[var(--color-forest)] p-8 text-white sm:flex-row sm:items-center sm:p-12">
+      <section className="flex flex-col justify-between gap-6 rounded-xl border border-[var(--color-line)] bg-[var(--color-forest)] p-8 text-white sm:flex-row sm:items-center sm:p-12">
         <div>
           <div className="h-0.5 w-14 bg-[var(--color-copper)]" />
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
@@ -35,7 +35,7 @@ export default async function HomePage({
         </div>
         <Link
           href="/products"
-          className="inline-flex shrink-0 items-center gap-2 self-start border border-white bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-ivory)] sm:self-center"
+          className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-white bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-ivory)] sm:self-center"
         >
           <span>Explore Full Catalog</span>
           <ArrowRight className="h-4 w-4" />
@@ -55,7 +55,7 @@ export default async function HomePage({
         </div>
 
         {products.length === 0 && (
-          <div className="mt-10 border border-[var(--color-line)] bg-white p-12 text-center">
+          <div className="mt-10 rounded-xl border border-[var(--color-line)] bg-white p-12 text-center">
             <p className="text-sm text-[var(--color-muted)]">
               No products found in this category yet.
             </p>

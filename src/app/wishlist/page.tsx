@@ -74,13 +74,13 @@ export default function WishlistPage() {
       </h1>
 
       {items.length === 0 ? (
-        <div className="mt-8 border border-[var(--color-line)] bg-white p-12 text-center">
+        <div className="mt-8 rounded-xl border border-[var(--color-line)] bg-white p-12 text-center">
           <p className="text-sm text-[var(--color-muted)]">
             Your wishlist is empty.
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+            className="mt-4 inline-block rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Browse Products
           </Link>
@@ -90,7 +90,7 @@ export default function WishlistPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col border border-[var(--color-line)] bg-white"
+              className="flex flex-col overflow-hidden rounded-xl border border-[var(--color-line)] bg-white"
             >
               <Link href={`/products/${item.product.slug}`} className="block bg-[var(--color-ivory)]">
                 <img
@@ -116,7 +116,7 @@ export default function WishlistPage() {
                   <button
                     type="button"
                     onClick={() => moveToCart(item.product_id)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[var(--color-forest)] bg-[var(--color-forest)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[var(--color-forest-dark)]"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white hover:bg-[var(--color-forest-dark)]"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
                     <span>Move to Cart</span>
@@ -124,7 +124,7 @@ export default function WishlistPage() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.product_id)}
-                    className="inline-flex items-center justify-center border border-[var(--color-line)] px-3 py-2 text-[var(--color-muted)] hover:border-red-600 hover:text-red-600"
+                    className="inline-flex items-center justify-center rounded-lg border border-[var(--color-line)] px-3 py-2 text-[var(--color-muted)] hover:border-red-600 hover:text-red-600"
                     aria-label="Remove from wishlist"
                   >
                     <Trash2 className="h-4 w-4" />

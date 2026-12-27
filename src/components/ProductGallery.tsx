@@ -43,7 +43,7 @@ export function ProductGallery({
     <div className="mt-6">
       {/* Main Sliding Image Stage */}
       <div
-        className="relative overflow-hidden border border-[var(--color-line)] bg-[var(--color-ivory)]"
+        className="relative overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-ivory)]"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -68,7 +68,7 @@ export function ProductGallery({
               type="button"
               onClick={prev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
+              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -77,12 +77,12 @@ export function ProductGallery({
               type="button"
               onClick={next}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
 
-            <span className="absolute bottom-3 right-3 border border-[var(--color-line)] bg-white/95 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--color-forest)] tabular-nums">
+            <span className="absolute bottom-3 right-3 rounded-md border border-[var(--color-line)] bg-white/95 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--color-forest)] tabular-nums">
               {activeIndex + 1} / {total}
             </span>
           </>
@@ -100,7 +100,7 @@ export function ProductGallery({
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View image ${idx + 1}`}
-                className={`h-16 w-16 shrink-0 overflow-hidden border-2 bg-white transition-all ${
+                className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white transition-all ${
                   isActive
                     ? "border-[var(--color-copper)] ring-1 ring-[var(--color-copper)]"
                     : "border-[var(--color-line)] opacity-75 hover:opacity-100"

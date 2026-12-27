@@ -80,13 +80,13 @@ export default function CartPage() {
       </h1>
 
       {items.length === 0 ? (
-        <div className="mt-8 border border-[var(--color-line)] bg-white p-12 text-center">
+        <div className="mt-8 rounded-xl border border-[var(--color-line)] bg-white p-12 text-center">
           <p className="text-sm text-[var(--color-muted)]">
             Your cart is currently empty.
           </p>
           <Link
             href="/products"
-            className="mt-4 inline-block border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+            className="mt-4 inline-block rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white"
           >
             Explore Products
           </Link>
@@ -97,11 +97,11 @@ export default function CartPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col gap-4 border border-[var(--color-line)] bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-4 rounded-xl border border-[var(--color-line)] bg-white p-4 sm:flex-row sm:items-center"
               >
                 <Link
                   href={`/products/${item.product.slug}`}
-                  className="h-24 w-24 shrink-0 bg-[var(--color-ivory)]"
+                  className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-[var(--color-ivory)]"
                 >
                   <img
                     src={item.product.image_url}
@@ -123,7 +123,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center border border-[var(--color-line)]">
+                  <div className="flex items-center overflow-hidden rounded-lg border border-[var(--color-line)]">
                     <button
                       type="button"
                       onClick={() => updateQty(item.product_id, item.quantity - 1)}
@@ -159,7 +159,7 @@ export default function CartPage() {
           </div>
 
           <div className="lg:col-span-4">
-            <div className="border border-[var(--color-line)] bg-white p-6">
+            <div className="rounded-xl border border-[var(--color-line)] bg-white p-6">
               <h2 className="font-display text-lg font-bold text-[var(--color-forest)]">
                 Summary
               </h2>
@@ -171,7 +171,7 @@ export default function CartPage() {
               </div>
               <Link
                 href="/checkout"
-                className="mt-6 flex w-full items-center justify-center gap-2 border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-forest)] bg-[var(--color-forest)] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--color-forest-dark)]"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="h-4 w-4" />
