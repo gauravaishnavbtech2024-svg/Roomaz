@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Heart, LogOut, Search, ShoppingBag, User, X } from "lucide-react";
+import { LogOut, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useState, FormEvent } from "react";
 import { useStore } from "@/components/StoreProvider";
 import { RoomazLogo } from "@/components/RoomazLogo";
 
 export function Header() {
   const router = useRouter();
-  const { user, cartCount, wishlistIds, signOut } = useStore();
+  const { user, cartCount, signOut } = useStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -60,7 +60,7 @@ export function Header() {
             />
           </form>
 
-          {/* Actions: Mobile Search Toggle, Wishlist, Cart, Login/Logout */}
+          {/* Actions: Mobile Search Toggle, Cart, Login/Logout */}
           <nav className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
@@ -74,20 +74,6 @@ export function Header() {
                 <Search className="h-4 w-4" />
               )}
             </button>
-
-            <Link
-              href={user ? "/wishlist" : "/login?next=/wishlist"}
-              className="relative inline-flex items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 text-sm font-medium text-[var(--color-forest)] transition-all hover:border-white/70 hover:bg-white/55 sm:px-3"
-              aria-label="Wishlist"
-            >
-              <Heart className="h-4 w-4 text-[var(--color-copper)]" />
-              <span className="hidden sm:inline">Wishlist</span>
-              {wishlistIds.length > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-sage)]/30 px-1 text-[10px] font-semibold text-[var(--color-forest)] tabular-nums sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-[11px]">
-                  {wishlistIds.length}
-                </span>
-              )}
-            </Link>
 
             <Link
               href={user ? "/cart" : "/login?next=/cart"}

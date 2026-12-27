@@ -13,7 +13,6 @@ interface StoreContextValue {
   user: StoreUser | null;
   loadingAuth: boolean;
   cartCount: number;
-  wishlistIds: string[];
   refreshCounts: () => Promise<void>;
   signOut: () => Promise<void>;
 }
@@ -22,7 +21,6 @@ const StoreContext = createContext<StoreContextValue>({
   user: null,
   loadingAuth: true,
   cartCount: 0,
-  wishlistIds: [],
   refreshCounts: async () => {},
   signOut: async () => {},
 });
@@ -31,14 +29,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<StoreUser | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [cartCount, setCartCount] = useState(0);
-  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
   const refreshCounts = useCallback(async () => {
     try {
-      const [cartRes, wishRes] = await Promise.all([
-        fetch("/api/cart", { cache: "no-store" }),
-        fetch("/api/wishlist", { cache: "no-store" }),
-      ]);
+      const cartRes = await fetch("/api/cart", { cache: "no-store" });
       if (cartRes.ok) {
         const cartData = await cartRes.json();
         const total = (cartData.items ?? []).reduce(
@@ -48,14 +42,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setCartCount(total);
       } else {
         setCartCount(0);
-      }
-      if (wishRes.ok) {
-        const wishData = await wishRes.json();
-        setWishlistIds(
-          (wishData.items ?? []).map((item: { product_id: string }) => item.product_id)
-        );
-      } else {
-        setWishlistIds([]);
       }
     } catch {
       // Ignore transient fetch errors
@@ -84,7 +70,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       } else {
         setUser(null);
         setCartCount(0);
-        setWishlistIds([]);
       }
       setLoadingAuth(false);
     });
@@ -105,7 +90,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       } else {
         setUser(null);
         setCartCount(0);
-        setWishlistIds([]);
       }
       setLoadingAuth(false);
     });
@@ -119,7 +103,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     await supabase.auth.signOut();
     setUser(null);
     setCartCount(0);
-    setWishlistIds([]);
   }, []);
 
   return (
@@ -128,7 +111,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         user,
         loadingAuth,
         cartCount,
-        wishlistIds,
         refreshCounts,
         signOut,
       }}

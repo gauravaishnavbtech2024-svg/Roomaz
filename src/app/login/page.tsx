@@ -46,8 +46,7 @@ function LoginCard() {
           Sign in to continue
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
-          Sign in with Google to save items to your Wishlist, add to Cart, and
-          complete checkout.
+          Sign in with Google to add items to your Cart and complete checkout.
         </p>
 
         <button

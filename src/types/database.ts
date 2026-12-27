@@ -29,9 +29,3 @@ export interface CartItemWithProduct {
   quantity: number;
   product: Product;
 }
-
-export interface WishlistItemWithProduct {
-  id: string;
-  product_id: string;
-  product: Product;
-}
