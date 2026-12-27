@@ -22,9 +22,9 @@ export default async function ProductDetailPage({
   const suggested = await getSuggestedProducts(slug, 3);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl px-3.5 py-6 sm:px-6 sm:py-10 lg:px-8">
       {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+      <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)] sm:mb-6">
         <Link href="/" className="hover:text-[var(--color-copper)]">
           Home
         </Link>
@@ -38,8 +38,8 @@ export default async function ProductDetailPage({
       </div>
 
       {/* Product Title -> Image -> Bold Price -> Description -> Add to Cart / Buy Now */}
-      <article className="rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-10">
-        <h1 className="font-display text-2xl font-bold text-[var(--color-forest)] sm:text-4xl">
+      <article className="rounded-xl border border-[var(--color-line)] bg-white p-4 sm:p-10">
+        <h1 className="font-display text-xl font-bold text-[var(--color-forest)] sm:text-4xl">
           {product.title}
         </h1>
 
@@ -89,21 +89,21 @@ export default async function ProductDetailPage({
       </article>
 
       {/* Suggested Products + Show All button */}
-      <section className="mt-16">
+      <section className="mt-12 sm:mt-16">
         <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-4">
-          <h2 className="font-display text-2xl font-bold text-[var(--color-forest)]">
+          <h2 className="font-display text-xl font-bold text-[var(--color-forest)] sm:text-2xl">
             More Products
           </h2>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-forest)] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-forest)] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-forest)] bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)] transition-colors hover:bg-[var(--color-forest)] hover:text-white sm:px-4 sm:py-2 sm:text-xs"
           >
             <span>Show All</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-3">
           {suggested.map((item) => (
             <ProductCard key={item.id} product={item} />
           ))}

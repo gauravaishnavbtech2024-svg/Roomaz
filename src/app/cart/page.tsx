@@ -122,7 +122,7 @@ export default function CartPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between gap-3 sm:justify-end">
                   <div className="flex items-center overflow-hidden rounded-lg border border-[var(--color-line)]">
                     <button
                       type="button"

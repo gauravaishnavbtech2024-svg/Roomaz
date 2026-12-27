@@ -68,7 +68,7 @@ export function ProductGallery({
               type="button"
               onClick={prev}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
+              className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white sm:left-3 sm:h-10 sm:w-10"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -77,7 +77,7 @@ export function ProductGallery({
               type="button"
               onClick={next}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-line)] bg-white/90 text-[var(--color-forest)] shadow-sm transition-colors hover:border-[var(--color-forest)] hover:bg-[var(--color-forest)] hover:text-white sm:right-3 sm:h-10 sm:w-10"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -100,7 +100,7 @@ export function ProductGallery({
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View image ${idx + 1}`}
-                className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white transition-all ${
+                className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 bg-white transition-all sm:h-16 sm:w-16 ${
                   isActive
                     ? "border-[var(--color-copper)] ring-1 ring-[var(--color-copper)]"
                     : "border-[var(--color-line)] opacity-75 hover:opacity-100"

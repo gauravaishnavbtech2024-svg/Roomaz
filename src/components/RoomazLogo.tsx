@@ -24,17 +24,20 @@ export function RoomazLogo({
 
   const symbolDims =
     size === "sm"
-      ? "h-6 w-[46px]"
+      ? "h-5 w-9 sm:h-6 sm:w-[46px]"
       : size === "lg"
-      ? "h-12 w-[92px]"
-      : "h-7 w-[54px]";
+      ? "h-10 w-[76px] sm:h-12 sm:w-[92px]"
+      : "h-6 w-[46px] sm:h-7 sm:w-[54px]";
 
-  const wordmarkWidth =
-    size === "sm" ? 112 : size === "lg" ? 196 : 132;
-  const wordmarkHeight = Math.round(wordmarkWidth * 0.24);
+  const wordmarkClass =
+    size === "sm"
+      ? "w-[88px] sm:w-[112px] h-auto"
+      : size === "lg"
+      ? "w-[150px] sm:w-[196px] h-auto"
+      : "w-[108px] sm:w-[132px] h-auto";
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="inline-flex items-center gap-2 sm:gap-3 select-none">
       {showSymbol && (
         <svg
           viewBox="0 0 700 400"
@@ -75,8 +78,7 @@ export function RoomazLogo({
       {/* Bespoke ROOMAZ vector wordmark (never retyped as plain text) */}
       <svg
         viewBox="0 0 500 120"
-        width={wordmarkWidth}
-        height={wordmarkHeight}
+        className={wordmarkClass}
         role="img"
         aria-label="ROOMAZ"
       >

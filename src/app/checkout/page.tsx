@@ -201,10 +201,10 @@ function CheckoutContent() {
           Address & Details
         </h1>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleCheckout}
-            className="space-y-5 rounded-xl border border-[var(--color-line)] bg-white p-6 sm:p-8 lg:col-span-7"
+            className="space-y-5 rounded-xl border border-[var(--color-line)] bg-white p-5 sm:p-8 lg:col-span-7"
           >
             <div>
               <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-forest)]">

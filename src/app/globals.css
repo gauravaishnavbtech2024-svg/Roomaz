@@ -15,11 +15,12 @@
   --color-line: #ddd5c3;
 }
 
-html {
+html, body {
   background-color: #f5f0e3;
   color: #123b30;
   font-family: var(--font-dm-sans), ui-sans-serif, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, .font-display {
