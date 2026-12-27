@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, formatINR } from "@/lib/catalog";
 import { getProductBySlug, getSuggestedProducts } from "@/lib/products";
 import { ProductActions } from "@/components/ProductActions";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductGallery } from "@/components/ProductGallery";
 
 export default async function ProductDetailPage({
   params,
@@ -42,13 +43,10 @@ export default async function ProductDetailPage({
           {product.title}
         </h1>
 
-        <div className="mt-6 overflow-hidden border border-[var(--color-line)] bg-[var(--color-ivory)]">
-          <img
-            src={product.image_url}
-            alt={product.title}
-            className="mx-auto aspect-[4/3] w-full max-w-xl object-cover"
-          />
-        </div>
+        <ProductGallery
+          images={product.images ?? [product.image_url]}
+          title={product.title}
+        />
 
         <div className="mt-8 border-t border-[var(--color-line)] pt-6">
           <p className="text-3xl font-bold text-[var(--color-forest)] tabular-nums">

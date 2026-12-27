@@ -10,6 +10,7 @@ export interface Product {
   dimensions: string | null;
   material: string | null;
   image_url: string;
+  images?: string[];
   in_stock: boolean;
   featured: boolean;
 }

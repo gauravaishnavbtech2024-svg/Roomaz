@@ -1,6 +1,42 @@
+import fs from "fs";
+import path from "path";
 import { PLACEHOLDER_PRODUCTS } from "@/lib/catalog";
 import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 import type { Product, ProductCategory } from "@/types/database";
+
+function resolveProductGallery(product: Product): Product {
+  if (product.images && product.images.length > 0) {
+    return product;
+  }
+
+  if (product.image_url.startsWith("/product_images/")) {
+    const parts = product.image_url.split("/").filter(Boolean);
+    const skuFolder = parts[1];
+    if (skuFolder) {
+      const dirPath = path.join(process.cwd(), "public", "product_images", skuFolder);
+      try {
+        const files = fs
+          .readdirSync(dirPath)
+          .filter((file) => /\.(jpg|jpeg|png|webp)$/i.test(file))
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        if (files.length > 0) {
+          return {
+            ...product,
+            images: files.map((file) => `/product_images/${skuFolder}/${file}`),
+          };
+        }
+      } catch {
+        // Fallback to single image_url if directory read fails
+      }
+    }
+  }
+
+  return {
+    ...product,
+    images: [product.image_url],
+  };
+}
 
 export async function getProducts(options?: {
   category?: ProductCategory | "all";
@@ -55,14 +91,15 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
         .single();
 
       if (!error && data) {
-        return data as Product;
+        return resolveProductGallery(data as Product);
       }
     } catch {
       // Fallback below
     }
   }
 
-  return PLACEHOLDER_PRODUCTS.find((p) => p.slug === slug) ?? null;
+  const found = PLACEHOLDER_PRODUCTS.find((p) => p.slug === slug) ?? null;
+  return found ? resolveProductGallery(found) : null;
 }
 
 export async function getSuggestedProducts(
