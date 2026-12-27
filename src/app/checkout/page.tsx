@@ -5,7 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock } from "lucide-react";
-import { formatINR, PLACEHOLDER_PRODUCTS } from "@/lib/catalog";
+import { formatINR } from "@/lib/catalog";
 import { useStore } from "@/components/StoreProvider";
 import type { CartItemWithProduct, Product } from "@/types/database";
 
@@ -59,8 +59,16 @@ function CheckoutContent() {
       }
 
       if (buyNowProductId) {
-        const found = PLACEHOLDER_PRODUCTS.find((p) => p.id === buyNowProductId) ?? null;
-        setBuyNowProduct(found);
+        const prodRes = await fetch(
+          `/api/products/${encodeURIComponent(buyNowProductId)}`,
+          { cache: "no-store" }
+        );
+        if (prodRes.ok) {
+          const { product } = await prodRes.json();
+          setBuyNowProduct(product ?? null);
+        } else {
+          setBuyNowProduct(null);
+        }
       } else {
         const cartRes = await fetch("/api/cart", { cache: "no-store" });
         if (cartRes.ok) {
