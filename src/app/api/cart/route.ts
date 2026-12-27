@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import {
+  createAdminClient,
+  createClient,
+  isSupabaseServerConfigured,
+} from "@/lib/supabase/server";
 
 export async function GET() {
   if (!isSupabaseServerConfigured()) {
@@ -15,7 +19,8 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { data, error } = await supabase
+  const db = createAdminClient() ?? supabase;
+  const { data, error } = await db
     .from("cart_items")
     .select("id, product_id, quantity, product:products(*)")
     .eq("user_id", user.id)
@@ -53,15 +58,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing productId" }, { status: 400 });
   }
 
-  const { data: existing } = await supabase
+  const db = createAdminClient() ?? supabase;
+  const { data: existing, error: fetchError } = await db
     .from("cart_items")
     .select("id, quantity")
     .eq("user_id", user.id)
     .eq("product_id", productId)
     .maybeSingle();
 
+  if (fetchError) {
+    return NextResponse.json({ error: fetchError.message }, { status: 500 });
+  }
+
   if (existing) {
-    const { error } = await supabase
+    const { error } = await db
       .from("cart_items")
       .update({ quantity: existing.quantity + quantity })
       .eq("id", existing.id);
@@ -69,7 +79,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
   } else {
-    const { error } = await supabase.from("cart_items").insert({
+    const { error } = await db.from("cart_items").insert({
       user_id: user.id,
       product_id: productId,
       quantity,
@@ -104,8 +114,9 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: "Missing productId" }, { status: 400 });
   }
 
+  const db = createAdminClient() ?? supabase;
   if (quantity <= 0) {
-    const { error } = await supabase
+    const { error } = await db
       .from("cart_items")
       .delete()
       .eq("user_id", user.id)
@@ -116,7 +127,7 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const { error } = await supabase
+  const { error } = await db
     .from("cart_items")
     .update({ quantity })
     .eq("user_id", user.id)
@@ -150,7 +161,8 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Missing productId" }, { status: 400 });
   }
 
-  const { error } = await supabase
+  const db = createAdminClient() ?? supabase;
+  const { error } = await db
     .from("cart_items")
     .delete()
     .eq("user_id", user.id)

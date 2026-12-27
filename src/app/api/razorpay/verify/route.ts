@@ -1,6 +1,10 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import {
+  createAdminClient,
+  createClient,
+  isSupabaseServerConfigured,
+} from "@/lib/supabase/server";
 
 export async function POST(req: NextRequest) {
   if (!isSupabaseServerConfigured()) {
@@ -49,7 +53,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { error } = await supabase
+  const db = createAdminClient() ?? supabase;
+  const { error } = await db
     .from("orders")
     .update({
       status: "paid",
@@ -63,7 +68,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (clearCart) {
-    await supabase.from("cart_items").delete().eq("user_id", user.id);
+    await db.from("cart_items").delete().eq("user_id", user.id);
   }
 
   return NextResponse.json({ ok: true, paymentId: razorpayPaymentId });

@@ -136,6 +136,11 @@ create policy "Users can view own order items"
     )
   );
 
+-- Grant table privileges for Supabase anon & authenticated roles
+grant usage on schema public to anon, authenticated;
+grant select on table public.products to anon, authenticated;
+grant select, insert, update, delete on table public.profiles, public.cart_items, public.orders, public.order_items to authenticated;
+
 -- Auto-create profile row on Google / OAuth signup
 create or replace function public.handle_new_user()
 returns trigger

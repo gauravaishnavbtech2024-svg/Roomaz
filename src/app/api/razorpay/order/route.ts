@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
-import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import {
+  createAdminClient,
+  createClient,
+  isSupabaseServerConfigured,
+} from "@/lib/supabase/server";
 
 export async function POST(req: NextRequest) {
   if (!isSupabaseServerConfigured()) {
@@ -52,8 +56,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const db = createAdminClient() ?? supabase;
+
   // Persist user's address details
-  await supabase.from("profiles").upsert({
+  await db.from("profiles").upsert({
     id: user.id,
     full_name: shippingName,
     email: shippingEmail,
@@ -66,7 +72,7 @@ export async function POST(req: NextRequest) {
   let lineItems: { product_id: string; quantity: number; price_paise: number }[] = [];
 
   if (buyNowProductId) {
-    const { data: product, error } = await supabase
+    const { data: product, error } = await db
       .from("products")
       .select("id, price_paise")
       .eq("id", buyNowProductId)
@@ -77,7 +83,7 @@ export async function POST(req: NextRequest) {
     }
     lineItems = [{ product_id: product.id, quantity: 1, price_paise: product.price_paise }];
   } else {
-    const { data: cartItems, error } = await supabase
+    const { data: cartItems, error } = await db
       .from("cart_items")
       .select("product_id, quantity, product:products(price_paise)")
       .eq("user_id", user.id);
@@ -112,7 +118,7 @@ export async function POST(req: NextRequest) {
     receipt: `roomaz_${Date.now()}`,
   });
 
-  const { data: orderRow, error: orderErr } = await supabase
+  const { data: orderRow, error: orderErr } = await db
     .from("orders")
     .insert({
       user_id: user.id,
@@ -134,7 +140,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  await supabase.from("order_items").insert(
+  await db.from("order_items").insert(
     lineItems.map((item) => ({
       order_id: orderRow.id,
       product_id: item.product_id,

@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
+import {
+  createAdminClient,
+  createClient,
+  isSupabaseServerConfigured,
+} from "@/lib/supabase/server";
 
 export async function GET() {
   if (!isSupabaseServerConfigured()) {
@@ -15,7 +19,8 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { data } = await supabase
+  const db = createAdminClient() ?? supabase;
+  const { data } = await db
     .from("profiles")
     .select("*")
     .eq("id", user.id)
@@ -53,7 +58,8 @@ export async function PUT(req: NextRequest) {
   const contact_no = String(body.contact_no ?? "").trim();
   const address = String(body.address ?? "").trim();
 
-  const { error } = await supabase.from("profiles").upsert({
+  const db = createAdminClient() ?? supabase;
+  const { error } = await db.from("profiles").upsert({
     id: user.id,
     full_name,
     email,
