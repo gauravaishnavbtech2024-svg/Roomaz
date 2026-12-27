@@ -3,7 +3,7 @@ node_modules
 out
 .env
 .env*.local
-product_images/
+/product_images/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
