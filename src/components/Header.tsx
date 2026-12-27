@@ -36,7 +36,7 @@ export function Header() {
     <header className="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
       <div
         className={`pointer-events-auto mx-auto transition-all duration-300 ease-out rounded-[28px] border border-white/75 bg-[#F5F0E3]/65 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-10px_rgba(18,59,48,0.2),inset_0_1px_1px_rgba(255,255,255,0.85),inset_0_-1px_1px_rgba(18,59,48,0.06)] ${
-          scrolled ? "max-w-5xl px-4 py-2 sm:px-5" : "max-w-6xl px-4 py-2.5 sm:px-6"
+          scrolled ? "max-w-6xl px-5 py-2 sm:px-6" : "max-w-7xl px-5 py-2.5 sm:px-7"
         }`}
       >
         <div className="flex items-center justify-between gap-3">
